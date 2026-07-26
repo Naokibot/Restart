@@ -1,0 +1,31 @@
+# KICKモードの入場禁止状態はプラグインが自動保存します。
+entry-lock:
+  until-epoch-millis: 0
+  reason: "サーバーメンテナンスのため"
+
+# TPモードの移動制限状態はプラグインが自動保存します。
+# 手動編集は通常不要です。
+movement-locks: {}
+
+# 毎日、日本時間2:45から15分間のカウントダウンを自動開始します。
+# 既定では3:00にOP以外をkickします。
+scheduled-countdown:
+  enabled: true
+  timezone: "Asia/Tokyo"
+  hour: 2
+  minute: 45
+  countdown-seconds: 900
+  reason: "定期再起動のため"
+
+  # KICK または TELEPORT
+  action: "KICK"
+
+  # KICK時は入場禁止分、TELEPORT時はTP先から動けない分数です。
+  post-action-minutes: 0
+
+  # actionをTELEPORTに変更した場合に使われます。
+  teleport:
+    world: "world"
+    x: 0.0
+    y: 100.0
+    z: 0.0
